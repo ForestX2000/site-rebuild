@@ -82,3 +82,152 @@ html.inverted body {
 .inverted .bg-hex-dark {
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 17.32v34.64L30 69.28 0 51.96V17.32L30 0zm0 104l30-17.32V52.04L30 69.36 0 52.04v34.64L30 104z' fill='none' stroke='%23000000' stroke-opacity='0.08' stroke-width='2'/%3E%3C/svg%3E");
 }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+.hud-corner {
+  position: relative;
+}
+.hud-corner::before,
+.hud-corner::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-neon-cyan);
+  border-style: solid;
+}
+.hud-corner::before {
+  top: -1px; left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.hud-corner::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* --- СРЕЗАННЫЕ УГЛЫ --- */
+.clip-corner {
+  position: relative;
+  background: var(--color-neon-cyan); /* Цвет рамки */
+  clip-path: polygon(0 15px, 15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  padding: 1px; /* Толщина рамки */
+  transition: all 0.3s ease;
+}
+
+.clip-corner-inner {
+  background: var(--color-bg-soft);
+  clip-path: polygon(0 15px, 15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  height: 100%;
+  width: 100%;
+}
+
+.clip-corner-red {
+  background: var(--color-neon-red) !important;
+}
+
+/* --- ВЫДЕЛЕНИЕ ТЕКСТА --- */
+::selection {
+  background-color: var(--color-neon-cyan);
+  color: var(--color-bg);
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background-color: var(--color-neon-cyan);
+  color: var(--color-bg);
+  text-shadow: none;
+}
+
+/* --- КУРСОР --- */
+body {
+  cursor: none !important; /* Скрываем стандартный курсор на всей странице */
+}
+
+/* Для всех интерактивных элементов тоже скрываем */
+a, button, input, .cursor-pointer, .magnetic-target {
+  cursor: none !important;
+}
+
+/* --- НАШ КАСТОМНЫЙ КУРСОР --- */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s linear;
+}
+
+/* Рисуем крестик */
+.custom-cursor::before,
+.custom-cursor::after {
+  content: "";
+  position: absolute;
+  background-color: var(--color-neon-cyan);
+  box-shadow: 0 0 4px var(--color-neon-cyan); /* Легкое свечение для видимости */
+}
+
+/* Горизонтальная линия */
+.custom-cursor::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+/* Вертикальная линия */
+.custom-cursor::after {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+/* При наведении на интерактивный элемент */
+.custom-cursor.is-hovering {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* В светлой теме крестик становится темно-синим для контраста */
+.inverted .custom-cursor::before,
+.inverted .custom-cursor::after {
+  background-color: var(--color-neon-cyan); /* У нас в инверсии это #0055ff */
+  box-shadow: 0 0 4px var(--color-neon-cyan);
+}
+
+/* Курсор становится красным (для контраста на синих/бирюзовых кнопках) */
+.custom-cursor.on-cyan::before,
+.custom-cursor.on-cyan::after {
+  background-color: var(--color-neon-red);
+  box-shadow: 0 0 5px var(--color-neon-red);
+}
+
+/* В светлой теме на синих кнопках курсор тоже красный */
+.inverted .custom-cursor.on-cyan::before,
+.inverted .custom-cursor.on-cyan::after {
+  background-color: var(--color-neon-red);
+  box-shadow: 0 0 5px var(--color-neon-red);
+}
+
+/* --- HACKED MODE (Konami Code) --- */
+.hacked-mode {
+  filter: invert(1) hue-rotate(180deg);
+}
+.hacked-mode .custom-cursor::before,
+.hacked-mode .custom-cursor::after {
+  background-color: #0f0; /* Ярко-зеленый курсор */
+  box-shadow: 0 0 10px #0f0;
+}
+

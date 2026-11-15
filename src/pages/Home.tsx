@@ -7,17 +7,27 @@ import { Certificates } from '../sections/Certificates'
 import { Contacts } from '../sections/Contacts'
 import { Console } from '../components/Console'
 import { Reveal } from '../components/Reveal'
+import { Ticker } from '../components/Ticker' 
 
 export function Home() {
   return (
-    <main className="scanlines bg-hex-dark min-h-screen relative">
-      {/* Экран загрузки */}
+    <main className="scanlines bg-hex-dark min-h-screen relative overflow-hidden"> 
+      <div className="absolute top-[20%] left-[5%] text-[var(--color-neon-cyan)]/20 font-mono text-[10px] hud-float pointer-events-none hidden md:block">
+        <div>[SYS_CHECK]</div>
+          <div>MEM: 0x8F2A</div>
+          </div>
+          <div className="absolute top-[60%] right-[5%] text-[var(--color-neon-red)]/20 font-mono text-[10px] hud-float pointer-events-none hidden md:block" style={{ animationDelay: '-3s' }}>
+          <div>[ACCESS_LOG]</div>
+        <div>STATUS: OK</div>
+      </div>
       <BootScreen />
 
-      {/* Основной контент начинается ниже */}
       <div id="hero-section">
         <Hero />
       </div>
+
+      {/* Бегущая строка между секциями */}
+      <Ticker />
       
       <Reveal><About /></Reveal>
       <Reveal><Stack /></Reveal>
