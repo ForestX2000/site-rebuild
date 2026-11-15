@@ -10,14 +10,39 @@
   --font-jp: "Noto Sans JP", sans-serif;
 }
 
+/* ==========================================
+   1. БАЗА И ТЕМЫ
+   ========================================== */
 body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-mono);
   transition: background-color 0.5s ease, color 0.5s ease;
+  cursor: none !important; /* Скрываем системный курсор везде */
 }
 
-/* --- СКАНЛАЙНЫ --- */
+html.inverted {
+  --color-bg: #e8e8f0 !important;
+  --color-bg-soft: #f4f4f8 !important;
+  --color-neon-red: #cc0020 !important;
+  --color-neon-cyan: #0055ff !important;
+  --color-ink: #0b0b0f !important;
+}
+
+html.inverted body {
+  background-color: var(--color-bg) !important;
+  color: var(--color-ink) !important;
+}
+
+/* Убираем свечение в светлой теме */
+.inverted .text-glow-cyan,
+.inverted .text-glow-red {
+  text-shadow: none !important;
+}
+
+/* ==========================================
+   2. ФОНОВЫЕ ЭФФЕКТЫ (Сканлайны, Гексагоны)
+   ========================================== */
 .scanlines::before {
   content: "";
   position: fixed;
@@ -44,35 +69,6 @@ body {
   );
 }
 
-/* --- ИНВЕРСИЯ (СВЕТЛАЯ ТЕМА) --- */
-html.inverted {
-  --color-bg: #e8e8f0 !important;
-  --color-bg-soft: #f4f4f8 !important;
-  --color-neon-red: #cc0020 !important;
-  --color-neon-cyan: #0055ff !important;
-  --color-ink: #0b0b0f !important;
-}
-
-html.inverted body {
-  background-color: var(--color-bg) !important;
-  color: var(--color-ink) !important;
-}
-
-/* Убираем свечение в светлой теме */
-.inverted .text-glow-cyan,
-.inverted .text-glow-red {
-  text-shadow: none !important;
-}
-
-/* --- ВЕРТИКАЛЬНЫЙ ТЕКСТ --- */
-.vertical-jp {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  font-family: var(--font-jp);
-  letter-spacing: 0.3em;
-}
-
-/* --- ГЕКСАГОНЫ --- */
 .bg-hex-dark {
   background-color: var(--color-bg);
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 17.32v34.64L30 69.28 0 51.96V17.32L30 0zm0 104l30-17.32V52.04L30 69.36 0 52.04v34.64L30 104z' fill='none' stroke='%2300e5ff' stroke-opacity='0.07' stroke-width='2'/%3E%3C/svg%3E");
@@ -83,12 +79,14 @@ html.inverted body {
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 17.32v34.64L30 69.28 0 51.96V17.32L30 0zm0 104l30-17.32V52.04L30 69.36 0 52.04v34.64L30 104z' fill='none' stroke='%23000000' stroke-opacity='0.08' stroke-width='2'/%3E%3C/svg%3E");
 }
 
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 35s linear infinite;
+/* ==========================================
+   3. ЭЛЕМЕНТЫ ИНТЕРФЕЙСА (HUD, Углы, Рамки)
+   ========================================== */
+.vertical-jp {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-jp);
+  letter-spacing: 0.3em;
 }
 
 .hud-corner {
@@ -104,15 +102,16 @@ html.inverted body {
   border-style: solid;
 }
 .hud-corner::before {
-  top: -1px; left: -1px;
+  top: -1px;
+  left: -1px;
   border-width: 2px 0 0 2px;
 }
 .hud-corner::after {
-  bottom: -1px; right: -1px;
+  bottom: -1px;
+  right: -1px;
   border-width: 0 2px 2px 0;
 }
 
-/* --- СРЕЗАННЫЕ УГЛЫ --- */
 .clip-corner {
   position: relative;
   background: var(--color-neon-cyan); /* Цвет рамки */
@@ -132,30 +131,24 @@ html.inverted body {
   background: var(--color-neon-red) !important;
 }
 
-/* --- ВЫДЕЛЕНИЕ ТЕКСТА --- */
+/* ==========================================
+   4. КУРСОР И ВЫДЕЛЕНИЕ
+   ========================================== */
 ::selection {
   background-color: var(--color-neon-cyan);
   color: var(--color-bg);
   text-shadow: none;
 }
-
 ::-moz-selection {
   background-color: var(--color-neon-cyan);
   color: var(--color-bg);
   text-shadow: none;
 }
 
-/* --- КУРСОР --- */
-body {
-  cursor: none !important; /* Скрываем стандартный курсор на всей странице */
-}
-
-/* Для всех интерактивных элементов тоже скрываем */
 a, button, input, .cursor-pointer, .magnetic-target {
   cursor: none !important;
 }
 
-/* --- НАШ КАСТОМНЫЙ КУРСОР --- */
 .custom-cursor {
   position: fixed;
   top: 0;
@@ -168,16 +161,14 @@ a, button, input, .cursor-pointer, .magnetic-target {
   transition: transform 0.05s linear;
 }
 
-/* Рисуем крестик */
 .custom-cursor::before,
 .custom-cursor::after {
   content: "";
   position: absolute;
   background-color: var(--color-neon-cyan);
-  box-shadow: 0 0 4px var(--color-neon-cyan); /* Легкое свечение для видимости */
+  box-shadow: 0 0 4px var(--color-neon-cyan);
 }
 
-/* Горизонтальная линия */
 .custom-cursor::before {
   top: 50%;
   left: 0;
@@ -186,7 +177,6 @@ a, button, input, .cursor-pointer, .magnetic-target {
   transform: translateY(-50%);
 }
 
-/* Вертикальная линия */
 .custom-cursor::after {
   left: 50%;
   top: 0;
@@ -195,39 +185,94 @@ a, button, input, .cursor-pointer, .magnetic-target {
   transform: translateX(-50%);
 }
 
-/* При наведении на интерактивный элемент */
 .custom-cursor.is-hovering {
   transform: translate(-50%, -50%) scale(1.5);
 }
 
-/* В светлой теме крестик становится темно-синим для контраста */
 .inverted .custom-cursor::before,
 .inverted .custom-cursor::after {
-  background-color: var(--color-neon-cyan); /* У нас в инверсии это #0055ff */
+  background-color: var(--color-neon-cyan);
   box-shadow: 0 0 4px var(--color-neon-cyan);
 }
 
-/* Курсор становится красным (для контраста на синих/бирюзовых кнопках) */
 .custom-cursor.on-cyan::before,
 .custom-cursor.on-cyan::after {
   background-color: var(--color-neon-red);
   box-shadow: 0 0 5px var(--color-neon-red);
 }
-
-/* В светлой теме на синих кнопках курсор тоже красный */
 .inverted .custom-cursor.on-cyan::before,
 .inverted .custom-cursor.on-cyan::after {
   background-color: var(--color-neon-red);
   box-shadow: 0 0 5px var(--color-neon-red);
 }
 
-/* --- HACKED MODE (Konami Code) --- */
+/* ==========================================
+   5. СПЕЦРЕЖИМЫ (Hacked Mode)
+   ========================================== */
 .hacked-mode {
   filter: invert(1) hue-rotate(180deg);
 }
 .hacked-mode .custom-cursor::before,
 .hacked-mode .custom-cursor::after {
-  background-color: #0f0; /* Ярко-зеленый курсор */
+  background-color: #0f0;
   box-shadow: 0 0 10px #0f0;
 }
 
+/* ==========================================
+   6. АНИМАЦИИ
+   ========================================== */
+/* Бегущая строка */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+/* Появление */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+/* Прямой полет (для Ньян-кота с поворотом контейнера) */
+@keyframes fly-straight {
+  0% { transform: translateX(-100vw); }
+  100% { transform: translateX(100vw); }
+}
+@keyframes fly-straight-reverse {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100vw); }
+}
+
+/* Старые анимации (для совместимости, если где-то остались) */
+@keyframes fly-right {
+  0% { transform: translateX(-100px); }
+  100% { transform: translateX(100vw); }
+}
+@keyframes fly-left {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100px); }
+}
+
+/* Диагонали (если будешь использовать) */
+@keyframes fly-diag-right-down {
+  0% { transform: translate(-100px, -100px); }
+  100% { transform: translate(100vw, 100vh); }
+}
+@keyframes fly-diag-right-up {
+  0% { transform: translate(-100px, 100vh); }
+  100% { transform: translate(100vw, -100px); }
+}
+@keyframes fly-diag-left-down {
+  0% { transform: translate(100vw, -100px); }
+  100% { transform: translate(-100px, 100vh); }
+}
+@keyframes fly-diag-left-up {
+  0% { transform: translate(100vw, 100vh); }
+  100% { transform: translate(-100px, -100px); }
+}
