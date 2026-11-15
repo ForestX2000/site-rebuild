@@ -41,36 +41,33 @@ export function BootScreen() {
     }
   }
 
-  return (
-    <section className="min-h-screen relative flex items-center justify-center overflow-hidden p-6">
+    return (
+    <section className="min-h-screen relative flex items-center justify-center overflow-hidden p-4 sm:p-6">
       
-      {/* Фоновая сетка (киберпанк-стиль) */}
-      <div className="absolute inset-0 bg-grid-dark pointer-events-none" />      
-      
-      {/* Декор по краям: координаты и статус */}
-      <div className="absolute top-6 left-6 text-[var(--color-neon-cyan)]/40 text-xs font-mono flex flex-col gap-1 pointer-events-none">
+      {/* Декор по краям (скрываем на мобилках, чтобы не перекрывал текст) */}
+      <div className="hidden md:flex absolute top-6 left-6 text-[var(--color-neon-cyan)]/40 text-xs font-mono flex-col gap-1 pointer-events-none">
         <span>SYS.ONLINE</span>
         <span>NET: SECURE</span>
         <span>IP: HIDDEN</span>
       </div>
-      <div className="absolute bottom-6 right-6 text-[var(--color-neon-red)]/40 text-xs font-mono flex flex-col gap-1 text-right pointer-events-none">
+      <div className="hidden md:flex absolute bottom-6 right-6 text-[var(--color-neon-red)]/40 text-xs font-mono flex-col gap-1 text-right pointer-events-none">
         <span>LAT: 35.6895 N</span>
         <span>LON: 139.6917 E</span>
         <span>NODE: TOKYO-01</span>
       </div>
 
       {/* Основной контейнер с терминалом */}
-      <div className="relative z-10 w-full max-w-3xl flex items-center gap-8">
+      <div className="relative z-10 w-full max-w-3xl flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
         
-        {/* Вывеска */}
-        <div className="hidden md:block shrink-0">
+        {/* Вывеска (скрыта на мобилках) */}
+        <div className="hidden sm:block shrink-0">
           <div className="vertical-jp text-[var(--color-neon-red)] text-3xl opacity-80 select-none text-glow-red">
             開発者
           </div>
         </div>
 
         {/* Терминал */}
-        <div className="flex-1">
+        <div className="flex-1 w-full">
           <Terminal 
             lines={getBootLines()} 
             onComplete={() => setBooted(true)} 
@@ -79,7 +76,7 @@ export function BootScreen() {
           {booted && (
             <button
               onClick={handleEnter}
-              className="mt-8 border border-[var(--color-neon-red)] px-8 py-3 text-[var(--color-neon-red)] hover:bg-[var(--color-neon-red)] hover:text-[var(--color-bg)] transition-all animate-pulse font-bold tracking-widest"
+              className="mt-8 w-full sm:w-auto whitespace-nowrap border border-[var(--color-neon-red)] px-8 py-3 text-[var(--color-neon-red)] hover:bg-[var(--color-neon-red)] hover:text-[var(--color-bg)] transition-all animate-pulse font-bold tracking-widest"
             >
               [ ENTER SYSTEM ]
             </button>

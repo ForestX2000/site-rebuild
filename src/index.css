@@ -17,13 +17,12 @@ body {
   transition: background-color 0.5s ease, color 0.5s ease;
 }
 
-/* Сканлайны (CRT-эффект) */
+/* --- СКАНЛАЙНЫ --- */
 .scanlines::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  /* Делаем полосы чуть шире и контрастнее */
   background: repeating-linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0.06) 0px,
@@ -32,11 +31,9 @@ body {
     transparent 4px
   );
   z-index: 50;
-  /* Легкое размытие, чтобы не рябило в глазах */
   opacity: 0.8;
 }
 
-/* Сканлайны для светлой темы (черные полосы) */
 .inverted .scanlines::before {
   background: repeating-linear-gradient(
     to bottom,
@@ -47,73 +44,7 @@ body {
   );
 }
 
-.glitch {
-  position: relative;
-  color: var(--color-ink);
-}
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  left: 0; top: 0;
-  width: 100%;
-}
-.glitch::before {
-  color: var(--color-neon-red);
-  transform: translate(2px, 0);
-  clip-path: inset(0 0 50% 0);
-}
-.glitch::after {
-  color: var(--color-neon-cyan);
-  transform: translate(-2px, 0);
-  clip-path: inset(50% 0 0 0);
-}
-
-.vertical-jp {
-  writing-mode: vertical-rl;
-  font-family: var(--font-jp);
-  letter-spacing: 0.3em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
-
-/* Свечение для терминала */
-.text-glow-cyan {
-  text-shadow: 0 0 5px rgba(0, 229, 255, 0.5), 0 0 10px rgba(0, 229, 255, 0.3);
-}
-
-.text-glow-red {
-  text-shadow: 0 0 5px rgba(255, 0, 60, 0.5), 0 0 10px rgba(255, 0, 60, 0.3);
-}
-
-@keyframes glitch-anim {
-  0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 0); }
-  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, 0); }
-  40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 0); }
-  60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 0); }
-  80% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 0); }
-  100% { clip-path: inset(30% 0 50% 0); transform: translate(2px, 0); }
-}
-
-.glitch:hover::before {
-  animation: glitch-anim 0.2s infinite linear alternate-reverse;
-}
-.glitch:hover::after {
-  animation: glitch-anim 0.3s infinite linear alternate-reverse;
-}
-
-@theme {
-  /* Основная (темная) тема */
-  --color-bg: #0b0b0f;
-  --color-bg-soft: #120a14;
-  --color-neon-red: #ff003c;
-  --color-neon-cyan: #00e5ff;
-  --color-ink: #e8e8f0;
-}
-
-/* Инверсивная тема */
+/* --- ИНВЕРСИЯ (СВЕТЛАЯ ТЕМА) --- */
 html.inverted {
   --color-bg: #e8e8f0 !important;
   --color-bg-soft: #f4f4f8 !important;
@@ -132,23 +63,22 @@ html.inverted body {
 .inverted .text-glow-red {
   text-shadow: none !important;
 }
-.inverted .vertical-jp {
-  filter: drop-shadow(none) !important;
-}
-.inverted .glitch::before,
-.inverted .glitch::after {
-  display: none !important;
+
+/* --- ВЕРТИКАЛЬНЫЙ ТЕКСТ --- */
+.vertical-jp {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-jp);
+  letter-spacing: 0.3em;
 }
 
-/* Гексагональная сетка для ТЕМНОЙ темы */
+/* --- ГЕКСАГОНЫ --- */
 .bg-hex-dark {
   background-color: var(--color-bg);
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 17.32v34.64L30 69.28 0 51.96V17.32L30 0zm0 104l30-17.32V52.04L30 69.36 0 52.04v34.64L30 104z' fill='none' stroke='%2300e5ff' stroke-opacity='0.07' stroke-width='2'/%3E%3C/svg%3E");
   background-size: 60px 104px;
 }
 
-/* Гексагональная сетка для СВЕТЛОЙ темы */
 .inverted .bg-hex-dark {
-  background-color: var(--color-bg);
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 17.32v34.64L30 69.28 0 51.96V17.32L30 0zm0 104l30-17.32V52.04L30 69.36 0 52.04v34.64L30 104z' fill='none' stroke='%23000000' stroke-opacity='0.08' stroke-width='2'/%3E%3C/svg%3E");
 }
