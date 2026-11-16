@@ -2,9 +2,9 @@ import { useState, KeyboardEvent } from 'react'
 
 const COMMANDS: Record<string, string> = {
   help: 'доступные команды: help, about, projects, contacts, clear',
-  about: 'студент-программист, стек: React, TypeScript, Node.js',
+  about: 'Гений, миллиардер, плейбой, филантроп',
   projects: 'см. раздел /projects',
-  contacts: 'github: /username | email: you@mail.com',
+  contacts: 'github: /ForestX2000 | email: rabotafigna2021@gmail.com',
 }
 
 export function Console() {

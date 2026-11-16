@@ -209,15 +209,21 @@ a, button, input, .cursor-pointer, .magnetic-target {
 /* ==========================================
    5. СПЕЦРЕЖИМЫ (Hacked Mode)
    ========================================== */
-.hacked-mode {
+.hacked-mode main {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* Курсор и пасхалки не должны инвертироваться, они и так поверх */
+.hacked-mode .custom-cursor,
+.hacked-mode .fixed {
+  filter: none !important;
+}
+
 .hacked-mode .custom-cursor::before,
 .hacked-mode .custom-cursor::after {
   background-color: #0f0;
   box-shadow: 0 0 10px #0f0;
 }
-
 /* ==========================================
    6. АНИМАЦИИ
    ========================================== */
@@ -275,4 +281,10 @@ a, button, input, .cursor-pointer, .magnetic-target {
 @keyframes fly-diag-left-up {
   0% { transform: translate(100vw, 100vh); }
   100% { transform: translate(-100px, -100px); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
 }
