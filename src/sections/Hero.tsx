@@ -13,9 +13,8 @@ export function Hero() {
           <VerticalBanner text="森林" />
         </div>
         
-        <div className="ml-0 sm:ml-12 w-full sm:w-auto">
+        <div className="ml-0 sm:ml-12 w-full">
           
-          {/* HUD-панель без обработчика клика */}
           <div className="border border-[var(--color-neon-cyan)]/30 bg-[var(--color-bg-soft)]/60 backdrop-blur-sm p-8 hud-corner inline-block">
             <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter text-[var(--color-ink)]">
               <CorruptText text="Forest" />
@@ -25,7 +24,7 @@ export function Hero() {
             </p>
           </div>
           
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full">
             <button
               onClick={() => scrollToSection('projects')}
               className="cursor-cyan pulse-btn w-full sm:w-auto whitespace-nowrap border border-[var(--color-neon-cyan)] px-8 py-3 text-[var(--color-neon-cyan)] hover:bg-[var(--color-neon-cyan)] hover:text-[var(--color-bg)] transition font-bold tracking-widest text-sm"

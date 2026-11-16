@@ -1,8 +1,8 @@
 export function Contacts() {
   const links = [
-    { label: 'GitHub', url: 'https://github.com/username', icon: 'GH' },
-    { label: 'Telegram', url: 'https://t.me/username', icon: 'TG' },
-    { label: 'Email', url: 'mailto:you@mail.com', icon: '@' },
+    { label: 'GitHub', url: 'https://github.com/ForestX2000', icon: 'GH' },
+    { label: 'Telegram', url: 'https://t.me/ForestX2000', icon: 'TG' },
+    { label: 'Email', url: 'mailto:rabotafigna2021@gmail.com', icon: '@' },
   ]
 
   return (

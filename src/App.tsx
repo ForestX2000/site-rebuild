@@ -5,15 +5,13 @@ import { ProjectPage } from './pages/ProjectPage'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { CustomCursor } from './components/CustomCursor'
 import { EasterEggs } from './components/EasterEggs'
-import { DebugPanel } from './components/DebugPanel'
 
 export default function App() {
   const [isInverted, setIsInverted] = useState(false)
 
-  // Состояния для пасхалок
+  // Состояния для пасхалок (только Nyan и Fish)
   const [nyanTrigger, setNyanTrigger] = useState(false)
   const [fishTrigger, setFishTrigger] = useState(false)
-  const [samuraiTrigger, setSamuraiTrigger] = useState(false)
 
   const toggleInvert = () => {
     setIsInverted(!isInverted)
@@ -42,19 +40,20 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Функции для дебага
-  const triggerNyan = () => {
-    setNyanTrigger(true)
-    setTimeout(() => setNyanTrigger(false), 5000)
-  }
-  const triggerFish = () => {
-    setFishTrigger(true)
-    setTimeout(() => setFishTrigger(false), 5000)
-  }
-  const triggerSamurai = () => {
-    setSamuraiTrigger(true)
-    setTimeout(() => setSamuraiTrigger(false), 5000)
-  }
+  // Автоматический запуск пасхалок раз в 12 секунд (случайно)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (Math.random() < 0.3) {
+        setNyanTrigger(true)
+        setTimeout(() => setNyanTrigger(false), 5000)
+      }
+      if (Math.random() < 0.2) {
+        setFishTrigger(true)
+        setTimeout(() => setFishTrigger(false), 5000)
+      }
+    }, 12000)
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <BrowserRouter>
@@ -63,16 +62,8 @@ export default function App() {
       <EasterEggs 
         nyanTrigger={nyanTrigger}
         fishTrigger={fishTrigger}
-        samuraiTrigger={samuraiTrigger}
         onNyanEnd={() => setNyanTrigger(false)}
         onFishEnd={() => setFishTrigger(false)}
-        onSamuraiEnd={() => setSamuraiTrigger(false)}
-      />
-      
-      <DebugPanel 
-        onTriggerNyan={triggerNyan}
-        onTriggerFish={triggerFish}
-        onTriggerSamurai={triggerSamurai}
       />
       
       <header className="fixed top-2 right-2 sm:top-4 sm:right-4 z-[70] flex flex-col items-end sm:flex-row sm:items-center gap-2 sm:gap-4">

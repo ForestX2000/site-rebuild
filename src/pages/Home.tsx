@@ -7,26 +7,40 @@ import { Certificates } from '../sections/Certificates'
 import { Contacts } from '../sections/Contacts'
 import { Console } from '../components/Console'
 import { Reveal } from '../components/Reveal'
-import { Ticker } from '../components/Ticker' 
+import { Ticker } from '../components/Ticker'
+import { PongGame } from '../components/PongGame'
+import { SlidingPuzzle } from '../components/SlidingPuzzle'
 
 export function Home() {
   return (
-    <main className="scanlines bg-hex-dark min-h-screen relative overflow-hidden"> 
-      <div className="absolute top-[20%] left-[5%] text-[var(--color-neon-cyan)]/20 font-mono text-[10px] hud-float pointer-events-none hidden md:block">
-        <div>[SYS_CHECK]</div>
-          <div>MEM: 0x8F2A</div>
-          </div>
-          <div className="absolute top-[60%] right-[5%] text-[var(--color-neon-red)]/20 font-mono text-[10px] hud-float pointer-events-none hidden md:block" style={{ animationDelay: '-3s' }}>
-          <div>[ACCESS_LOG]</div>
-        <div>STATUS: OK</div>
-      </div>
+    <main className="scanlines bg-hex-dark min-h-screen relative overflow-hidden">
+      {/* 1. Экран загрузки */}
       <BootScreen />
 
+      {/* 2. Игровая зона (между Gateway и Forest) */}
+      <section className="py-24 px-6 max-w-6xl mx-auto relative z-10">
+        <div className="text-center mb-12">
+          <h2 className="text-xl md:text-2xl font-jp text-[var(--color-neon-cyan)]">
+            <span className="bg-[var(--color-neon-cyan)]/10 px-2 py-1">娯楽</span> / ARCADE_SYSTEM
+          </h2>
+          <p className="text-[var(--color-ink)]/50 font-mono text-xs mt-2">SELECT GAME MODE</p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+          <div>
+            <PongGame />
+          </div>
+          <div>
+            <SlidingPuzzle />
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Основной контент (Hero и остальное) */}
       <div id="hero-section">
         <Hero />
       </div>
 
-      {/* Бегущая строка между секциями */}
       <Ticker />
       
       <Reveal><About /></Reveal>
