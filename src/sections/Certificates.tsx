@@ -1,9 +1,10 @@
+import { useState } from 'react'
+import { certificates } from '../data/certificates'
+import type { Certificate } from '../data/certificates'
+import { Modal } from '../components/Modal' // Используем нашу модалку
+
 export function Certificates() {
-  const certs = [
-    { title: 'Hackathon Winner', issuer: 'Hackathon X', date: '2024-10-15', id: 'CRT-0x1A' },
-    { title: 'Cloud Architecture', issuer: 'Cloud Provider', date: '2024-08-20', id: 'CRT-0x2B' },
-    { title: 'CTF Top 10', issuer: 'CTF Platform', date: '2023-12-01', id: 'CRT-0x3C' },
-  ]
+  const [selected, setSelected] = useState<Certificate | null>(null)
 
   return (
     <section id="certs" className="px-6 py-24 max-w-4xl mx-auto relative overflow-hidden">
@@ -30,25 +31,65 @@ export function Certificates() {
         </div>
 
         <div className="flex flex-col gap-4">
-          {certs.map((c, i) => (
+          {certificates.map((cert) => (
             <div 
-              key={i} 
-              className="magnetic-target clip-corner cursor-none transition-all duration-300 hover:-translate-y-1 block"
+              key={cert.id} 
+              onClick={() => setSelected(cert)}
+              className="magnetic-target clip-corner cursor-none transition-all duration-300 hover:-translate-y-1 block group"
             >
               <div className="clip-corner-inner p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[var(--color-bg-soft)]">
                 <div>
-                  <h3 className="text-lg text-[var(--color-ink)]">{c.title}</h3>
-                  <p className="text-[var(--color-ink)]/60 text-sm mt-1">{c.issuer}</p>
+                  <h3 className="text-lg text-[var(--color-ink)] group-hover:text-[var(--color-neon-cyan)] transition-colors">
+                    {cert.title}
+                  </h3>
+                  <p className="text-[var(--color-ink)]/60 text-sm mt-1">{cert.hackathon}</p>
                 </div>
                 <div className="flex flex-col sm:items-end gap-1 font-mono text-xs">
-                  <span className="text-[var(--color-neon-cyan)]/70">DATE: {c.date}</span>
-                  <span className="text-[var(--color-neon-cyan)]/40">ID: {c.id}</span>
+                  <span className="text-[var(--color-neon-cyan)]/70">DATE: {cert.date}</span>
+                  <span className="text-[var(--color-neon-cyan)]/40">ID: {cert.id}</span>
                 </div>
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      {/* Модалка для просмотра сертификата */}
+      <Modal open={!!selected} onClose={() => setSelected(null)}>
+        {selected && (
+          <div className="text-[var(--color-ink)]">
+            <h2 className="text-2xl text-[var(--color-neon-cyan)] mb-2">{selected.title}</h2>
+            <p className="text-[var(--color-ink)]/60 text-sm mb-4">{selected.hackathon} • {selected.date}</p>
+            
+            {selected.image ? (
+              <div className="border border-[var(--color-neon-cyan)]/30 p-1 bg-[var(--color-bg)]">
+                <img 
+                  src={selected.image} 
+                  alt={selected.title} 
+                  className="w-full h-auto object-contain max-h-[60vh]"
+                />
+              </div>
+            ) : (
+              <div className="w-full h-40 border border-[var(--color-neon-cyan)]/30 flex items-center justify-center text-[var(--color-ink)]/40 font-mono text-sm">
+                [ NO IMAGE DATA ]
+              </div>
+            )}
+
+            {selected.link && (
+              <div className="mt-6 flex justify-end">
+                <a 
+                  href={selected.link} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-[var(--color-neon-cyan)] font-mono text-sm hover:underline"
+                >
+                  [ OPEN EXTERNAL LINK ]
+                </a>
+              </div>
+            )}
+          </div>
+        )}
+      </Modal>
     </section>
   )
 }

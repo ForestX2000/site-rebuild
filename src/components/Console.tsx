@@ -1,4 +1,5 @@
-import { useState, KeyboardEvent } from 'react'
+import { useState } from 'react'
+import type { KeyboardEvent } from 'react'
 
 const COMMANDS: Record<string, string> = {
   help: 'доступные команды: help, about, projects, contacts, clear',

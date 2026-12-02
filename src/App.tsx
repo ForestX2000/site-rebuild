@@ -5,11 +5,10 @@ import { ProjectPage } from './pages/ProjectPage'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { CustomCursor } from './components/CustomCursor'
 import { EasterEggs } from './components/EasterEggs'
+import { MobileMenu } from './components/MobileMenu'
 
 export default function App() {
   const [isInverted, setIsInverted] = useState(false)
-
-  // Состояния для пасхалок (только Nyan и Fish)
   const [nyanTrigger, setNyanTrigger] = useState(false)
   const [fishTrigger, setFishTrigger] = useState(false)
 
@@ -40,7 +39,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Автоматический запуск пасхалок раз в 12 секунд (случайно)
+  // Пасхалки
   useEffect(() => {
     const interval = setInterval(() => {
       if (Math.random() < 0.3) {
@@ -58,7 +57,6 @@ export default function App() {
   return (
     <BrowserRouter>
       <CustomCursor />
-      
       <EasterEggs 
         nyanTrigger={nyanTrigger}
         fishTrigger={fishTrigger}
@@ -66,7 +64,8 @@ export default function App() {
         onFishEnd={() => setFishTrigger(false)}
       />
       
-      <header className="fixed top-2 right-2 sm:top-4 sm:right-4 z-[70] flex flex-col items-end sm:flex-row sm:items-center gap-2 sm:gap-4">
+      {/* ДЕСКТОПНЫЙ ХЕДЕР: виден только на md и выше (скрыт на мобилках) */}
+      <header className="hidden md:flex fixed top-4 right-4 z-[70] items-center gap-4">
         <button 
           onClick={toggleInvert}
           className="magnetic-target cursor-none text-sm border border-[var(--color-ink)]/30 px-3 py-1.5 hover:text-[var(--color-neon-cyan)] transition-colors bg-[var(--color-bg)]/80 backdrop-blur-md uppercase tracking-wider"
@@ -77,6 +76,11 @@ export default function App() {
           <LanguageSwitcher />
         </div>
       </header>
+
+      {/* МОБИЛЬНОЕ МЕНЮ: видно только на экранах меньше md */}
+      <div className="md:hidden">
+        <MobileMenu toggleInvert={toggleInvert} />
+      </div>
 
       <Routes>
         <Route path="/" element={<Home />} />

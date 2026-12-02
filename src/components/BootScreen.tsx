@@ -9,9 +9,15 @@ export function BootScreen() {
     const now = new Date()
     const hour = now.getHours()
     let greeting = '> system online.'
-    if (hour >= 5 && hour < 12) greeting = '> ohayo gozaimasu. (Good morning)'
-    else if (hour >= 12 && hour < 18) greeting = '> konnichiwa. (Good afternoon)'
-    else greeting = '> konbanwa. (Good evening)'
+    if (hour >= 5 && hour < 12) {
+      greeting = '> ohayo gozaimasu. (Good morning)'
+    } else if (hour >= 12 && hour < 18) {
+      greeting = '> konnichiwa. (Good afternoon)'
+    } else if (hour >= 18 && hour < 23) {
+      greeting = '> konbanwa. (Good evening)'
+    } else {
+      greeting = '> oyasumi nasai. (Good night)'
+    }
 
     const userAgent = navigator.userAgent
     let os = 'Unknown OS'

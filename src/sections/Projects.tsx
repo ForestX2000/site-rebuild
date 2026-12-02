@@ -1,22 +1,12 @@
-import { useState } from 'react'
-import { Modal } from '../components/Modal'
 import { GithubRepos } from '../components/GithubRepos'
 
 export function Projects() {
-  const [selected, setSelected] = useState<null | { title: string, desc: string, stack: string[] }>(null)
-
-  // Твои ручные проекты (оставляем как было)
-  const projects = [
-    { title: 'Hackathon App', desc: 'Приложение для хакатона. Задача — сделать трекер задач с геймификацией.', stack: ['React', 'Node.js', 'MongoDB'] },
-    { title: 'Cyber Portfolio', desc: 'Этот сайт. Сделан на Vite + React + Tailwind. Киберпанк-эстетика.', stack: ['Vite', 'TS', 'Tailwind'] },
-  ]
-
   return (
     <section id="projects" className="px-6 py-24 max-w-5xl mx-auto relative overflow-hidden">
       
       {/* Фоновый иероглиф */}
       <div className="absolute inset-0 flex items-center justify-center opacity-[0.02] pointer-events-none overflow-hidden">
-        <span className="text-[20vw] font-jp whitespace-nowrap">作品</span>
+        <span className="text-[25vw] font-jp whitespace-nowrap">作品</span>
       </div>
 
       <div className="relative z-10">
@@ -26,57 +16,55 @@ export function Projects() {
             / Projects
           </h2>
           <span className="hidden sm:block text-[10px] font-mono text-[var(--color-neon-cyan)]/40">
-            // MANUAL_ENTRIES_AND_GITHUB_SYNC
+            // MANUAL_ENTRIES_ENCRYPTED
           </span>
         </div>
-        
-        {/* Ручные проекты */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((p, i) => (
-            <div 
-              key={i} 
-              onClick={() => setSelected(p)}
-              className="magnetic-target clip-corner cursor-none transition-all duration-300 hover:-translate-y-1 group"
-            >
-              <div className="clip-corner-inner p-6">
-                <div className="flex justify-between items-start mb-4">
-                  <h3 className="text-xl text-[var(--color-ink)] group-hover:text-[var(--color-neon-cyan)] transition-colors">{p.title}</h3>
-                  <span className="text-[10px] text-[var(--color-neon-cyan)]/50 font-mono">MANUAL_0{i+1}</span>
-                </div>
-                <p className="text-[var(--color-ink)]/60 text-sm mt-2">{p.desc}</p>
-                <div className="flex gap-2 mt-4">
-                  {p.stack.map(s => (
-                    <span key={s} className="text-[10px] border border-[var(--color-neon-cyan)]/30 px-2 py-0.5 text-[var(--color-neon-cyan)]/70">{s}</span>
-                  ))}
-                </div>
-              </div>
+
+        {/* ЗАШИФРОВАННЫЙ БАННЕР МАНУАЛЬНЫХ ПРОЕКТОВ */}
+        <div className="relative w-full h-[350px] border border-[var(--color-neon-red)]/40 bg-[var(--color-bg-soft)]/50 hud-corner overflow-hidden group mb-16">
+          
+          {/* Анимированный фон */}
+          <div className="absolute inset-0 bg-hex-dark opacity-50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-transparent to-transparent opacity-80" />
+          
+          {/* Сканирующая линия */}
+          <div className="absolute top-0 left-0 w-full h-[2px] bg-[var(--color-neon-red)] shadow-[0_0_15px_var(--color-neon-red)] animate-scan" />
+
+          {/* Центральный текст */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+            <div className="w-16 h-16 border-2 border-[var(--color-neon-red)]/50 rounded-full flex items-center justify-center mb-6 animate-pulse">
+              <span className="text-2xl text-[var(--color-neon-red)] font-mono font-bold">!</span>
             </div>
-          ))}
-        </div>
+            
+            <h3 className="text-3xl md:text-5xl font-bold text-[var(--color-ink)] tracking-tighter mb-4">
+              ACCESS_DENIED
+            </h3>
+            
+            <p className="text-[var(--color-neon-red)] font-mono text-xs md:text-sm tracking-widest mb-8">
+              [ MANUAL_PROJECTS_ENCRYPTED: CLEARANCE_LEVEL_REQUIRED ]
+            </p>
 
-        {/* Автоматические репозитории с GitHub */}
-        <GithubRepos />
-
-      </div>
-
-      {/* Модалка для ручных проектов */}
-      <Modal open={!!selected} onClose={() => setSelected(null)}>
-        {selected && (
-          <div className="text-[var(--color-ink)]">
-            <h2 className="text-2xl text-[var(--color-neon-cyan)] mb-4">{selected.title}</h2>
-            <p className="text-[var(--color-ink)]/80 mb-6">{selected.desc}</p>
-            <div className="flex gap-2 mb-6">
-              {selected.stack.map(s => (
-                <span key={s} className="text-xs border border-[var(--color-neon-cyan)]/30 px-2 py-1">{s}</span>
-              ))}
-            </div>
             <div className="flex gap-4">
-              <a href="#" className="text-[var(--color-neon-cyan)] hover:underline">[ GITHUB ]</a>
-              <a href="#" className="text-[var(--color-neon-cyan)] hover:underline">[ DEMO ]</a>
+              <button className="border border-[var(--color-neon-red)] px-6 py-2 text-[var(--color-neon-red)] font-mono text-sm hover:bg-[var(--color-neon-red)] hover:text-[var(--color-bg)] transition cursor-none">
+                [ DECRYPT FILES ]
+              </button>
             </div>
           </div>
-        )}
-      </Modal>
+
+          {/* Декоративные элементы */}
+          <div className="absolute top-4 left-4 text-[10px] font-mono text-[var(--color-neon-red)]/40">
+            SYS_ID: 0x7F4A<br/>
+            ENC: AES-256
+          </div>
+          <div className="absolute bottom-4 right-4 text-[10px] font-mono text-[var(--color-neon-red)]/40 text-right">
+            STATUS: LOCKED<br/>
+            THREAT_LVL: CRITICAL
+          </div>
+        </div>
+
+        {/* РЕПОЗИТОРИИ (оставляем как было) */}
+        <GithubRepos />
+      </div>
     </section>
   )
 }

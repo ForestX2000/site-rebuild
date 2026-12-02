@@ -209,20 +209,30 @@ a, button, input, .cursor-pointer, .magnetic-target {
 /* ==========================================
    5. СПЕЦРЕЖИМЫ (Hacked Mode)
    ========================================== */
-.hacked-mode main {
+/* --- HACKED MODE (Konami Code) --- */
+.hacked-mode body {
   filter: invert(1) hue-rotate(180deg);
 }
 
-/* Курсор и пасхалки не должны инвертироваться, они и так поверх */
+/* Хедер не инвертируем и поднимаем наверх */
+.hacked-mode header {
+  filter: none !important;
+  z-index: 999999 !important;
+  background-color: var(--color-bg) !important; /* Чтобы не было прозрачности */
+}
+
+/* Курсор и пасхалки не инвертируем */
 .hacked-mode .custom-cursor,
 .hacked-mode .fixed {
   filter: none !important;
+  z-index: 999999 !important;
 }
 
+/* Курсор делаем зеленым */
 .hacked-mode .custom-cursor::before,
 .hacked-mode .custom-cursor::after {
-  background-color: #0f0;
-  box-shadow: 0 0 10px #0f0;
+  background-color: #0f0 !important;
+  box-shadow: 0 0 10px #0f0 !important;
 }
 /* ==========================================
    6. АНИМАЦИИ

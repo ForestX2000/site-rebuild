@@ -17,8 +17,8 @@ export function Stack() {
 
   useEffect(() => {
     fetchWithCache<GithubStats>(
-      'https://github-stack-proxy.romanrnd2008228.workers.dev/',
-      'stack_stats'
+        `https://github-stack-proxy.romanrnd2008228.workers.dev/?t=${Date.now()}`,
+      'stack_stats_v4'
     )
       .then(data => {
         setStats(data)
@@ -119,18 +119,18 @@ export function Stack() {
               {/* Легенда */}
               <div className="w-full sm:w-1/2 flex flex-col gap-3">
                 <h3 className="text-[var(--color-neon-cyan)]/50 font-mono text-xs mb-2 border-b border-[var(--color-neon-cyan)]/20 pb-2">// LANGUAGE_BREAKDOWN</h3>
-                {stats.languages.slice(0, 6).map((lang, i) => {
-                  // Для легенды проверяем только hoveredLegend
-                  const isHovered = hoveredLegend === i
-                  const isAnyHovered = hoveredLegend !== null
+                                {stats.languages.slice(0, 6).map((lang, i) => {
+                  // Определяем, активен ли этот язык (наведение на круг ИЛИ на текст)
+                  const isActive = (hoveredLegend === i) || (hoveredChart === i)
+                  const isAnyActive = hoveredLegend !== null || hoveredChart !== null
 
                   return (
                     <div 
                       key={lang.name} 
                       className={`flex items-center justify-between text-xs font-mono p-1 transition-all duration-300 cursor-pointer ${
-                        isHovered ? 'bg-[var(--color-ink)]/10 border-l-2 pl-2' : 'border-l-2 border-transparent'
-                      } ${isAnyHovered && !isHovered ? 'opacity-40' : 'opacity-100'}`}
-                      style={{ borderLeftColor: isHovered ? COLORS[i % COLORS.length] : 'transparent' }}
+                        isActive ? 'bg-[var(--color-ink)]/10 border-l-2 pl-2' : 'border-l-2 border-transparent'
+                      } ${isAnyActive && !isActive ? 'opacity-40' : 'opacity-100'}`}
+                      style={{ borderLeftColor: isActive ? COLORS[i % COLORS.length] : 'transparent' }}
                       onMouseEnter={() => setHoveredLegend(i)}
                       onMouseLeave={() => setHoveredLegend(null)}
                     >
@@ -140,14 +140,14 @@ export function Stack() {
                           style={{ 
                             backgroundColor: COLORS[i % COLORS.length], 
                             boxShadow: `0 0 5px ${COLORS[i % COLORS.length]}`,
-                            transform: isHovered ? 'scale(1.3)' : 'scale(1)'
+                            transform: isActive ? 'scale(1.3)' : 'scale(1)'
                           }} 
                         />
-                        <span className={`transition-colors ${isHovered ? 'text-[var(--color-neon-cyan)]' : 'text-[var(--color-ink)]'}`}>
+                        <span className={`transition-colors ${isActive ? 'text-[var(--color-neon-cyan)]' : 'text-[var(--color-ink)]'}`}>
                           {lang.name.toUpperCase()}
                         </span>
                       </div>
-                      <span className={`transition-colors ${isHovered ? 'text-[var(--color-neon-cyan)]' : 'text-[var(--color-ink)]/60'}`}>
+                      <span className={`transition-colors ${isActive ? 'text-[var(--color-neon-cyan)]' : 'text-[var(--color-ink)]/60'}`}>
                         {lang.percent}%
                       </span>
                     </div>
