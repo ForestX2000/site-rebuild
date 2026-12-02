@@ -145,6 +145,11 @@ export function PongGame() {
     const keys: Record<string, boolean> = {}
     
     const handleKeyDown = (e: KeyboardEvent) => {
+      
+      if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') {
+        return
+      }
+
       if (['ArrowUp', 'ArrowDown', 'KeyW', 'KeyS', 'Escape'].includes(e.code)) e.preventDefault()
       
       if (e.code === 'Escape') {

@@ -83,6 +83,11 @@ export function SlidingPuzzle() {
     if (!isHovered || isWon) return
 
     const handleKeyDown = (e: KeyboardEvent) => {
+
+      if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') {
+        return
+      }
+      
       // Блокируем скролл страницы
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
         e.preventDefault()

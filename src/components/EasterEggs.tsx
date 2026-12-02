@@ -69,7 +69,7 @@ export function EasterEggs({
           onAnimationEnd={onNyanEnd}
         >
           <img 
-            src="/nyan.gif" 
+            src={`${import.meta.env.BASE_URL}nyan.gif`} 
             alt="nyan" 
             className="w-24" 
             style={{ 
