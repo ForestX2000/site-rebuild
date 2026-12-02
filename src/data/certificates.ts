@@ -15,7 +15,7 @@ export const certificates: Certificate[] = [
     hackathon: 'Nuclear IT Hack',
     date: '2026-11',
     place: 'Сертификат',
-    image: `${import.meta.env.BASE_URL}/certs/huclearithub.png`,
+    image: `${import.meta.env.BASE_URL}certs/huclearithub.png`,
   },
   {
     id: 'ДГТУ-Хакатон Осень 2026',
@@ -37,6 +37,6 @@ export const certificates: Certificate[] = [
     hackathon: 'Кубок федерации 2026',
     date: '2024-10',
     place: '3 место',
-    image: `${import.meta.env.BASE_URL}/certs/ctf.png`,
+    image: `${import.meta.env.BASE_URL}certs/ctf.png`,
   },
 ]
